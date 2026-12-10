@@ -31,12 +31,15 @@ def background(page):
     f = font(BOLD, 44)
     d.text((80, 62), "DR. OCTAVUS", font=f, fill=(12, 12, 14, 255), anchor="lm")
     d.text((79, 61), "DR. OCTAVUS", font=f, fill=(255, 168, 56, 255), anchor="lm")
+    ice = COL["p2"]
+    tracked(d, (592, 63), "DEEP FREEZE", font(BOLD, 28), (6, 14, 24), 0.22, "m")
+    tracked(d, (591, 62), "DEEP FREEZE", font(BOLD, 28), ice, 0.22, "m")
     tracked(d, (W - 80, 62), "POLYPHONIC OCTAVE GENERATOR", font(MED, 15), CREAM, 0.32, "r")
     d.line((80, 100, W - 80, 100), fill=(255, 168, 56, 200), width=2)
     lg = Image.open(os.path.join(HERE, "big1990_logo.png")).convert("RGBA")
     a = np.array(lg); a[:, :, :3] = 235; a[:, :, 3] = (a[:, :, 3] * 0.5).astype("uint8")
     lg = Image.fromarray(a); lg = lg.resize((int(16 * lg.width / lg.height), 16), Image.LANCZOS)
-    im.alpha_composite(lg, (80, 588))
+    im.alpha_composite(lg, (W // 2 - lg.width // 2, 596))
     return im
 
 
@@ -56,6 +59,21 @@ class Tab(hc.Tab):
         if sub: tracked(self.d, (x, y + size // 2 + 58), sub, font(MED, 11), DIM, 0.25, "m")
 
 
+def stomp_img(size, on):
+    n = size * S
+    im = rgba(n, n); d = ImageDraw.Draw(im); c = n / 2
+    if on:
+        gl = rgba(n, n); ImageDraw.Draw(gl).ellipse((c - n * 0.5, c - n * 0.5, c + n * 0.5, c + n * 0.5), fill=(110, 200, 255, 150))
+        im = Image.alpha_composite(im, gl.filter(ImageFilter.GaussianBlur(n * 0.07))); d = ImageDraw.Draw(im)
+    d.ellipse((c - n * 0.42, c - n * 0.42, c + n * 0.42, c + n * 0.42), fill=(14, 14, 16, 255), outline=(120, 122, 130, 255), width=2 * S)
+    for i in range(14):                                                                     # brushed dome
+        k = i / 13; r = n * (0.36 - 0.2 * k); v = int((70 if not on else 120) + 60 * k)
+        col = (v, v + 2, v + 8) if not on else (int(60 + 120 * k), int(140 + 90 * k), 255)
+        d.ellipse((c - r, c - r + n * 0.01 * (1 - k), c + r, c + r + n * 0.01 * (1 - k)), fill=col + (255,))
+    d.ellipse((c - n * 0.2, c - n * 0.3, c - n * 0.02, c - n * 0.16), fill=(255, 255, 255, 120 if on else 60))
+    return im.resize((size, size), Image.LANCZOS)
+
+
 def tab_main():
     t = Tab("DR. OCTAVUS", "")
     d = t.d
@@ -66,13 +84,24 @@ def tab_main():
     t.oknob("+1 Oct", 870, 240, 108, "+1 OCT", "ONE UP", "p1")
     t.oknob("+2 Oct", 1090, 240, 108, "+2 OCT", "TWO UP", "p2")
     d.line((80, 424, W - 80, 424), fill=(90, 92, 100), width=1)
-    t.oknob("Filter", 250, 508, 72, "FILTER", "", "fx")
-    t.oknob("Attack", 450, 508, 72, "ATTACK", "", "fx")
-    t.oknob("Detune", 650, 508, 72, "DETUNE", "", "fx")
-    t.oknob("Output", 1090, 508, 72, "OUTPUT", "", "fx")
-    t.pillsw("Mode", 870, 500, (2, 1), (104, 48), ["Smooth", "Tight"], 14)
-    tracked(d, (870, 548), "MODE", font(BOLD, 14), COL["fx"], 0.12, "m")
-    t.q = ["Dry", "-2 Oct", "-1 Oct", "+1 Oct", "+2 Oct", "Filter", "Attack", "Detune", "Mode", "Output"]
+    ice = (150, 220, 255)
+    t.oknob("Filter", 150, 508, 64, "FILTER", "", "fx")
+    t.ctl.append(dict(kind="toggle", key="stomp84", param="Freeze", x=270 - 42, y=496 - 42, w=84, h=84,
+                      on=lambda: stomp_img(84, True), off=lambda: stomp_img(84, False)))
+    tracked(d, (270, 560), "FREEZE", font(BOLD, 19), ice, 0.12, "m")
+    t.pillsw("Freeze Mode", 400, 500, (2, 1), (68, 44), ["Latch", "Moment"], 12)
+    tracked(d, (400, 548), "FREEZE MODE", font(BOLD, 12), ice, 0.12, "m")
+    t.oknob("Release", 540, 508, 64, "RELEASE", "", "fx")
+    t.oknob("Frz Level", 660, 508, 64, "FRZ LEVEL", "", "fx")
+    d.line((205, 446, 235, 446), fill=ice, width=1); d.line((385, 446, 710, 446), fill=ice, width=1)
+    tracked(d, (310, 446), "DEEP FREEZE", font(BOLD, 12), ice, 0.3, "m")
+    d.line((205, 446, 205, 454), fill=ice, width=1); d.line((710, 446, 710, 454), fill=ice, width=1)
+    t.oknob("Attack", 800, 508, 64, "ATTACK", "", "fx")
+    t.oknob("Detune", 910, 508, 64, "DETUNE", "", "fx")
+    t.pillsw("Mode", 1018, 500, (2, 1), (62, 44), ["Smooth", "Tight"], 12)
+    tracked(d, (1018, 548), "MODE", font(BOLD, 12), COL["fx"], 0.12, "m")
+    t.oknob("Output", 1130, 508, 64, "OUTPUT", "", "fx")
+    t.q = ["Dry", "-2 Oct", "-1 Oct", "+1 Oct", "+2 Oct", "Filter", "Attack", "Detune", "Mode", "Output", "Freeze", "Freeze Mode", "Release", "Frz Level"]
     return t
 
 

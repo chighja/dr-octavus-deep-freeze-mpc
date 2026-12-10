@@ -1,7 +1,7 @@
 {
   "name": "Dr. Octavus",
   "manufacturer": "BIG1990",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "format": "vst2",
   "kind": "effect",
   "uid": "BOct",
@@ -21,7 +21,7 @@
   ],
   "file32": "VST/droctavus-arm32.so",
   "file64": "VST/droctavus-arm64.so",
-  "description": "Polyphonic octave generator: two octaves down and two up with filter, attack swell and detune. Made for synths, organs and electric pianos.",
+  "description": "Polyphonic octave generator with Deep Freeze: two octaves down and two up with filter, attack swell, detune and a latch/momentary sustain freeze. Made for synths, organs and electric pianos.",
   "author": "BIG1990",
   "url": "",
   "license": "MIT"

@@ -3,19 +3,20 @@
 // SPDX-License-Identifier: MIT
 #include "mpc_plugin.h"
 #include "octave_shifter.h"
+#include "freeze.h"
 #include <cmath>
 
 class DrOctavus : public mpc::Plugin
 {
 public:
-    enum Params { kDry, kSub2, kSub1, kUp1, kUp2, kFilter, kAttack, kDetune, kMode, kOut, kNumParams };
+    enum Params { kDry, kSub2, kSub1, kUp1, kUp2, kFilter, kAttack, kDetune, kMode, kOut, kFreeze, kFzMode, kRelease, kFzLevel, kNumParams };
 
     static mpc::PluginInfo makeInfo()
     {
         mpc::PluginInfo i;
         i.name = "Dr. Octavus"; i.vendor = "BIG1990";
         i.uniqueId = MPC_FOURCC('B', 'O', 'c', 't');           // == "uid" in plugin.json
-        i.version = 1000; i.isInstrument = false; i.numInputs = 2; i.numOutputs = 2; i.tailSamples = 4096;
+        i.version = 1100; i.isInstrument = false; i.numInputs = 2; i.numOutputs = 2; i.tailSamples = 4096;
         return i;
     }
 
@@ -32,6 +33,10 @@ public:
         addParam(floatParam ("detune", "Detune",   0.0f, 50.0f, 0.0f, "cents", 0));
         addParam(choiceParam("mode",   "Mode",     {"Smooth", "Tight"}, 0));
         addParam(floatParam ("out",    "Output",   -24.0f, 12.0f, 0.0f, "dB", 1));
+        addParam(boolParam  ("freeze", "Freeze",   false));
+        addParam(choiceParam("fzmode", "Freeze Mode", {"Latch", "Momentary"}, 0));
+        addParam(logParam   ("release","Release",  50.0f, 6000.0f, 600.0f, "ms", 0));
+        addParam(floatParam ("fzlevel","Frz Level",0.0f, 100.0f, 80.0f, "%", 0));
         if (numParams() != kNumParams) mpc::log("DrOctavus: parameter count mismatch");
 
         auto program = [this](const char* name, std::initializer_list<std::pair<int, float>> o)
@@ -54,12 +59,15 @@ public:
         program("Slow Swell Pad",  {{kDry, 80}, {kSub1, 60}, {kUp1, 55}, {kAttack, 85}, {kDetune, 7}});
         program("Sub Only",        {{kDry, 0}, {kSub1, 85}, {kFilter, 1500}});
         program("Wide Detuned",    {{kSub1, 50}, {kUp1, 50}, {kDetune, 22}});
+        program("Frozen Choir",    {{kSub1, 50}, {kUp1, 45}, {kRelease, 2500}, {kFzLevel, 90}, {kDetune, 9}});
+        program("Freeze Hold",    {{kSub1, 40}, {kFzMode, 1}, {kRelease, 350}, {kFzLevel, 100}});
     }
 
     void prepare(double sampleRate, int) override { sr_ = (float)sampleRate; for (auto& s : sh_) s.reset(); setupShifters(); reset(); }
     void reset() override
     {
         for (auto& s : sh_) s.reset();
+        fz_.reset(); pedal_ = false; lastOn_ = false;
         z1_ = z2_ = 0.0f; env_ = 0.0f; octG_ = 0.0f; lastCut_ = -1.0f;
         for (int i = 0; i < 5; ++i) gS_[i] = target(i);
     }
@@ -70,6 +78,10 @@ public:
         const float* inR = ctx.numInputs > 1 ? ctx.inputs[1] : ctx.inputs[0];
         float* outL = ctx.outputs[0];
         float* outR = ctx.numOutputs > 1 ? ctx.outputs[1] : ctx.outputs[0];
+
+        const bool fzOn = get(kFreeze) > 0.5f;
+        fz_.setFreeze(fzOn, sr_, get(kRelease));
+        const float fzLvl = get(kFzLevel) * 0.01f;
 
         setupShifters();
         const float tg[5] = {target(kDry), target(kSub2), target(kSub1), target(kUp1), target(kUp2)};
@@ -83,19 +95,22 @@ public:
         for (int i = 0; i < ctx.numFrames; ++i)
         {
             const float l = inL[i], r = inR[i], m = 0.5f * (l + r);
+            fz_.push(m);
+            const float f = fz_.active() ? fz_.next() : 0.0f;
+            const float mi = m + f;
             for (int k = 0; k < 5; ++k) gS_[k] += (tg[k] - gS_[k]) * sm;
             const float a = std::fabs(m); env_ += (a - env_) * (a > env_ ? eA : eR);
-            const bool on = env_ > 0.0025f;
+            const bool on = env_ > 0.0025f || fz_.level() > 0.01f;
             octG_ += ((on ? 1.0f : 0.0f) - octG_) * (on ? cA : cR);
 
             float o = 0.0f;
-            o += sh_[0].process(m) * gS_[1];
-            o += sh_[1].process(m) * gS_[2];
-            o += sh_[2].process(m) * gS_[3];
-            o += sh_[3].process(m) * gS_[4];
+            o += sh_[0].process(mi) * gS_[1];
+            o += sh_[1].process(mi) * gS_[2];
+            o += sh_[2].process(mi) * gS_[3];
+            o += sh_[3].process(mi) * gS_[4];
             // 2-pole low-pass on the octave signals
             const float y = b0_ * o + z1_; z1_ = b1_ * o - a1_ * y + z2_; z2_ = b2_ * o - a2_ * y;
-            o = (std::fabs(y) < 1e-20f ? 0.0f : y) * octG_;
+            o = (std::fabs(y) < 1e-20f ? 0.0f : y) * octG_ + f * fzLvl * 1.5f;
 
             outL[i] = soft((l * gS_[0] + o) * outG);
             if (outR != outL) outR[i] = soft((r * gS_[0] + o) * outG);
@@ -104,6 +119,7 @@ public:
 
 private:
     float sr_ = 44100.0f;
+    frz::Freezer fz_; bool pedal_ = false, lastOn_ = false;
     oct::Shifter sh_[4];                      // -2, -1, +1, +2
     float gS_[5] = {};
     float b0_ = 1, b1_ = 0, b2_ = 0, a1_ = 0, a2_ = 0, z1_ = 0, z2_ = 0, lastCut_ = -1.0f, env_ = 0.0f, octG_ = 0.0f;

@@ -348,7 +348,7 @@
          "data": {
           "version": 3,
           "knobType": "FilmStrip",
-          "filmStrip": "ok72.png",
+          "filmStrip": "ok64.png",
           "numFrames": 48,
           "invert": false,
           "dragOrientation": "Vertical",
@@ -365,7 +365,7 @@
          "showWhenDataModelInvalid": "Show",
          "whenVisible": "Always",
          "boundsType": "Absolute",
-         "bounds": "0 0 72 72"
+         "bounds": "0 0 64 64"
         }
        }
       ]
@@ -404,16 +404,16 @@
         "version": 2,
         "componentData": {
          "version": 1,
-         "name": "strip",
-         "type": "Knob",
+         "name": "toggle",
+         "type": "Button",
          "data": {
-          "version": 3,
-          "knobType": "FilmStrip",
-          "filmStrip": "ok72.png",
-          "numFrames": 48,
-          "invert": false,
-          "dragOrientation": "Vertical",
-          "handleName": "Data"
+          "version": 2,
+          "onImage": "stomp84_on.png",
+          "offImage": "stomp84_off.png",
+          "buttonId": 1,
+          "numButtonsInGroup": 1,
+          "handleName": "Data",
+          "gestureBehaviour": "Instant"
          }
         },
         "handle remapping": {
@@ -426,7 +426,7 @@
          "showWhenDataModelInvalid": "Show",
          "whenVisible": "Always",
          "boundsType": "Absolute",
-         "bounds": "0 0 72 72"
+         "bounds": "0 0 84 84"
         }
        }
       ]
@@ -465,15 +465,14 @@
         "version": 2,
         "componentData": {
          "version": 1,
-         "name": "strip",
-         "type": "Knob",
+         "name": "pic",
+         "type": "Image",
          "data": {
-          "version": 3,
-          "knobType": "FilmStrip",
-          "filmStrip": "ok72.png",
-          "numFrames": 48,
-          "invert": false,
-          "dragOrientation": "Vertical",
+          "version": 2,
+          "imageType": "FilmStrip",
+          "colour": "0",
+          "image": "plFreezeMode_0_7.png",
+          "numFrames": 2,
           "handleName": "Data"
          }
         },
@@ -487,7 +486,65 @@
          "showWhenDataModelInvalid": "Show",
          "whenVisible": "Always",
          "boundsType": "Absolute",
-         "bounds": "0 0 72 72"
+         "bounds": "0 0 136 44"
+        }
+       },
+       {
+        "version": 2,
+        "componentData": {
+         "version": 1,
+         "name": "z0",
+         "type": "Button",
+         "data": {
+          "version": 2,
+          "onImage": "clear.png",
+          "offImage": "clear.png",
+          "buttonId": 0,
+          "numButtonsInGroup": 2,
+          "handleName": "Data",
+          "gestureBehaviour": "Instant"
+         }
+        },
+        "handle remapping": {
+         "version": 1,
+         "map": []
+        },
+        "bounds": {
+         "version": 1,
+         "acceptsHWFocus": "No",
+         "showWhenDataModelInvalid": "Show",
+         "whenVisible": "Always",
+         "boundsType": "Absolute",
+         "bounds": "0 0 68 44"
+        }
+       },
+       {
+        "version": 2,
+        "componentData": {
+         "version": 1,
+         "name": "z1",
+         "type": "Button",
+         "data": {
+          "version": 2,
+          "onImage": "clear.png",
+          "offImage": "clear.png",
+          "buttonId": 1,
+          "numButtonsInGroup": 2,
+          "handleName": "Data",
+          "gestureBehaviour": "Instant"
+         }
+        },
+        "handle remapping": {
+         "version": 1,
+         "map": []
+        },
+        "bounds": {
+         "version": 1,
+         "acceptsHWFocus": "No",
+         "showWhenDataModelInvalid": "Show",
+         "whenVisible": "Always",
+         "boundsType": "Absolute",
+         "bounds": "68 0 68 44"
         }
        }
       ]
@@ -531,7 +588,7 @@
          "data": {
           "version": 3,
           "knobType": "FilmStrip",
-          "filmStrip": "ok72.png",
+          "filmStrip": "ok64.png",
           "numFrames": 48,
           "invert": false,
           "dragOrientation": "Vertical",
@@ -548,7 +605,7 @@
          "showWhenDataModelInvalid": "Show",
          "whenVisible": "Always",
          "boundsType": "Absolute",
-         "bounds": "0 0 72 72"
+         "bounds": "0 0 64 64"
         }
        }
       ]
@@ -587,13 +644,196 @@
         "version": 2,
         "componentData": {
          "version": 1,
+         "name": "strip",
+         "type": "Knob",
+         "data": {
+          "version": 3,
+          "knobType": "FilmStrip",
+          "filmStrip": "ok64.png",
+          "numFrames": 48,
+          "invert": false,
+          "dragOrientation": "Vertical",
+          "handleName": "Data"
+         }
+        },
+        "handle remapping": {
+         "version": 1,
+         "map": []
+        },
+        "bounds": {
+         "version": 1,
+         "acceptsHWFocus": "No",
+         "showWhenDataModelInvalid": "Show",
+         "whenVisible": "Always",
+         "boundsType": "Absolute",
+         "bounds": "0 0 64 64"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "key": "c0_10",
+     "value": {
+      "version": 2,
+      "actions": [
+       {
+        "version": 1,
+        "onAction": "Mouse Down",
+        "handler": "Q-Link",
+        "handleName": "Data",
+        "additionalData": ""
+       }
+      ],
+      "backgroundData": {
+       "version": 1,
+       "focussed": {
+        "version": 1,
+        "colour": "00000000",
+        "image": ""
+       },
+       "unfocussed": {
+        "version": 1,
+        "colour": "00000000",
+        "image": ""
+       }
+      },
+      "ignoreMousePresses": false,
+      "disableCoarseDataWheel": false,
+      "componentsData": [
+       {
+        "version": 2,
+        "componentData": {
+         "version": 1,
+         "name": "strip",
+         "type": "Knob",
+         "data": {
+          "version": 3,
+          "knobType": "FilmStrip",
+          "filmStrip": "ok64.png",
+          "numFrames": 48,
+          "invert": false,
+          "dragOrientation": "Vertical",
+          "handleName": "Data"
+         }
+        },
+        "handle remapping": {
+         "version": 1,
+         "map": []
+        },
+        "bounds": {
+         "version": 1,
+         "acceptsHWFocus": "No",
+         "showWhenDataModelInvalid": "Show",
+         "whenVisible": "Always",
+         "boundsType": "Absolute",
+         "bounds": "0 0 64 64"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "key": "c0_11",
+     "value": {
+      "version": 2,
+      "actions": [
+       {
+        "version": 1,
+        "onAction": "Mouse Down",
+        "handler": "Q-Link",
+        "handleName": "Data",
+        "additionalData": ""
+       }
+      ],
+      "backgroundData": {
+       "version": 1,
+       "focussed": {
+        "version": 1,
+        "colour": "00000000",
+        "image": ""
+       },
+       "unfocussed": {
+        "version": 1,
+        "colour": "00000000",
+        "image": ""
+       }
+      },
+      "ignoreMousePresses": false,
+      "disableCoarseDataWheel": false,
+      "componentsData": [
+       {
+        "version": 2,
+        "componentData": {
+         "version": 1,
+         "name": "strip",
+         "type": "Knob",
+         "data": {
+          "version": 3,
+          "knobType": "FilmStrip",
+          "filmStrip": "ok64.png",
+          "numFrames": 48,
+          "invert": false,
+          "dragOrientation": "Vertical",
+          "handleName": "Data"
+         }
+        },
+        "handle remapping": {
+         "version": 1,
+         "map": []
+        },
+        "bounds": {
+         "version": 1,
+         "acceptsHWFocus": "No",
+         "showWhenDataModelInvalid": "Show",
+         "whenVisible": "Always",
+         "boundsType": "Absolute",
+         "bounds": "0 0 64 64"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "key": "c0_12",
+     "value": {
+      "version": 2,
+      "actions": [
+       {
+        "version": 1,
+        "onAction": "Mouse Down",
+        "handler": "Q-Link",
+        "handleName": "Data",
+        "additionalData": ""
+       }
+      ],
+      "backgroundData": {
+       "version": 1,
+       "focussed": {
+        "version": 1,
+        "colour": "00000000",
+        "image": ""
+       },
+       "unfocussed": {
+        "version": 1,
+        "colour": "00000000",
+        "image": ""
+       }
+      },
+      "ignoreMousePresses": false,
+      "disableCoarseDataWheel": false,
+      "componentsData": [
+       {
+        "version": 2,
+        "componentData": {
+         "version": 1,
          "name": "pic",
          "type": "Image",
          "data": {
           "version": 2,
           "imageType": "FilmStrip",
           "colour": "0",
-          "image": "plMode_0_9.png",
+          "image": "plMode_0_12.png",
           "numFrames": 2,
           "handleName": "Data"
          }
@@ -608,7 +848,7 @@
          "showWhenDataModelInvalid": "Show",
          "whenVisible": "Always",
          "boundsType": "Absolute",
-         "bounds": "0 0 208 48"
+         "bounds": "0 0 124 44"
         }
        },
        {
@@ -637,7 +877,7 @@
          "showWhenDataModelInvalid": "Show",
          "whenVisible": "Always",
          "boundsType": "Absolute",
-         "bounds": "0 0 104 48"
+         "bounds": "0 0 62 44"
         }
        },
        {
@@ -666,7 +906,68 @@
          "showWhenDataModelInvalid": "Show",
          "whenVisible": "Always",
          "boundsType": "Absolute",
-         "bounds": "104 0 104 48"
+         "bounds": "62 0 62 44"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "key": "c0_13",
+     "value": {
+      "version": 2,
+      "actions": [
+       {
+        "version": 1,
+        "onAction": "Mouse Down",
+        "handler": "Q-Link",
+        "handleName": "Data",
+        "additionalData": ""
+       }
+      ],
+      "backgroundData": {
+       "version": 1,
+       "focussed": {
+        "version": 1,
+        "colour": "00000000",
+        "image": ""
+       },
+       "unfocussed": {
+        "version": 1,
+        "colour": "00000000",
+        "image": ""
+       }
+      },
+      "ignoreMousePresses": false,
+      "disableCoarseDataWheel": false,
+      "componentsData": [
+       {
+        "version": 2,
+        "componentData": {
+         "version": 1,
+         "name": "strip",
+         "type": "Knob",
+         "data": {
+          "version": 3,
+          "knobType": "FilmStrip",
+          "filmStrip": "ok64.png",
+          "numFrames": 48,
+          "invert": false,
+          "dragOrientation": "Vertical",
+          "handleName": "Data"
+         }
+        },
+        "handle remapping": {
+         "version": 1,
+         "map": []
+        },
+        "bounds": {
+         "version": 1,
+         "acceptsHWFocus": "No",
+         "showWhenDataModelInvalid": "Show",
+         "whenVisible": "Always",
+         "boundsType": "Absolute",
+         "bounds": "0 0 64 64"
         }
        }
       ]
@@ -680,6 +981,20 @@
     "value": [
      "Smooth",
      "Tight"
+    ]
+   },
+   {
+    "key": "Parameter 10",
+    "value": [
+     "Off",
+     "On"
+    ]
+   },
+   {
+    "key": "Parameter 11",
+    "value": [
+     "Latch",
+     "Momentary"
     ]
    }
   ],
@@ -883,7 +1198,123 @@
         "showWhenDataModelInvalid": "Hide",
         "whenVisible": "Always",
         "boundsType": "Absolute",
-        "bounds": "214 472 72 72"
+        "bounds": "118 476 64 64"
+       }
+      },
+      {
+       "version": 2,
+       "componentData": {
+        "version": 1,
+        "name": "Freeze",
+        "type": "c0_6",
+        "data": {
+         "version": 1,
+         "handleName": "Data"
+        }
+       },
+       "handle remapping": {
+        "version": 1,
+        "map": [
+         {
+          "key": "Data",
+          "value": "Parameter 10"
+         }
+        ]
+       },
+       "bounds": {
+        "version": 1,
+        "acceptsHWFocus": "Yes",
+        "showWhenDataModelInvalid": "Hide",
+        "whenVisible": "Always",
+        "boundsType": "Absolute",
+        "bounds": "228 454 84 84"
+       }
+      },
+      {
+       "version": 2,
+       "componentData": {
+        "version": 1,
+        "name": "Freeze Mode",
+        "type": "c0_7",
+        "data": {
+         "version": 1,
+         "handleName": "Data"
+        }
+       },
+       "handle remapping": {
+        "version": 1,
+        "map": [
+         {
+          "key": "Data",
+          "value": "Parameter 11"
+         }
+        ]
+       },
+       "bounds": {
+        "version": 1,
+        "acceptsHWFocus": "Yes",
+        "showWhenDataModelInvalid": "Hide",
+        "whenVisible": "Always",
+        "boundsType": "Absolute",
+        "bounds": "332 478 136 44"
+       }
+      },
+      {
+       "version": 2,
+       "componentData": {
+        "version": 1,
+        "name": "Release",
+        "type": "c0_8",
+        "data": {
+         "version": 1,
+         "handleName": "Data"
+        }
+       },
+       "handle remapping": {
+        "version": 1,
+        "map": [
+         {
+          "key": "Data",
+          "value": "Parameter 12"
+         }
+        ]
+       },
+       "bounds": {
+        "version": 1,
+        "acceptsHWFocus": "Yes",
+        "showWhenDataModelInvalid": "Hide",
+        "whenVisible": "Always",
+        "boundsType": "Absolute",
+        "bounds": "508 476 64 64"
+       }
+      },
+      {
+       "version": 2,
+       "componentData": {
+        "version": 1,
+        "name": "Frz Level",
+        "type": "c0_9",
+        "data": {
+         "version": 1,
+         "handleName": "Data"
+        }
+       },
+       "handle remapping": {
+        "version": 1,
+        "map": [
+         {
+          "key": "Data",
+          "value": "Parameter 13"
+         }
+        ]
+       },
+       "bounds": {
+        "version": 1,
+        "acceptsHWFocus": "Yes",
+        "showWhenDataModelInvalid": "Hide",
+        "whenVisible": "Always",
+        "boundsType": "Absolute",
+        "bounds": "628 476 64 64"
        }
       },
       {
@@ -891,7 +1322,7 @@
        "componentData": {
         "version": 1,
         "name": "Attack",
-        "type": "c0_6",
+        "type": "c0_10",
         "data": {
          "version": 1,
          "handleName": "Data"
@@ -912,7 +1343,7 @@
         "showWhenDataModelInvalid": "Hide",
         "whenVisible": "Always",
         "boundsType": "Absolute",
-        "bounds": "414 472 72 72"
+        "bounds": "768 476 64 64"
        }
       },
       {
@@ -920,7 +1351,7 @@
        "componentData": {
         "version": 1,
         "name": "Detune",
-        "type": "c0_7",
+        "type": "c0_11",
         "data": {
          "version": 1,
          "handleName": "Data"
@@ -941,36 +1372,7 @@
         "showWhenDataModelInvalid": "Hide",
         "whenVisible": "Always",
         "boundsType": "Absolute",
-        "bounds": "614 472 72 72"
-       }
-      },
-      {
-       "version": 2,
-       "componentData": {
-        "version": 1,
-        "name": "Output",
-        "type": "c0_8",
-        "data": {
-         "version": 1,
-         "handleName": "Data"
-        }
-       },
-       "handle remapping": {
-        "version": 1,
-        "map": [
-         {
-          "key": "Data",
-          "value": "Parameter 9"
-         }
-        ]
-       },
-       "bounds": {
-        "version": 1,
-        "acceptsHWFocus": "Yes",
-        "showWhenDataModelInvalid": "Hide",
-        "whenVisible": "Always",
-        "boundsType": "Absolute",
-        "bounds": "1054 472 72 72"
+        "bounds": "878 476 64 64"
        }
       },
       {
@@ -978,7 +1380,7 @@
        "componentData": {
         "version": 1,
         "name": "Mode",
-        "type": "c0_9",
+        "type": "c0_12",
         "data": {
          "version": 1,
          "handleName": "Data"
@@ -999,7 +1401,36 @@
         "showWhenDataModelInvalid": "Hide",
         "whenVisible": "Always",
         "boundsType": "Absolute",
-        "bounds": "766 476 208 48"
+        "bounds": "956 478 124 44"
+       }
+      },
+      {
+       "version": 2,
+       "componentData": {
+        "version": 1,
+        "name": "Output",
+        "type": "c0_13",
+        "data": {
+         "version": 1,
+         "handleName": "Data"
+        }
+       },
+       "handle remapping": {
+        "version": 1,
+        "map": [
+         {
+          "key": "Data",
+          "value": "Parameter 9"
+         }
+        ]
+       },
+       "bounds": {
+        "version": 1,
+        "acceptsHWFocus": "Yes",
+        "showWhenDataModelInvalid": "Hide",
+        "whenVisible": "Always",
+        "boundsType": "Absolute",
+        "bounds": "1098 476 64 64"
        }
       }
      ]

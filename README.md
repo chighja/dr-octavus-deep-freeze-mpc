@@ -8,7 +8,12 @@ with Filter, Attack swell and Detune. Built for synth leads, organs and electric
 - **Attack**: the octaves swell in after each new phrase instead of starting at once.
 - **Detune**: up to 50 cents, up octaves go sharp and down octaves go flat, for a thicker sound.
 - **Mode**: Smooth (about 22 ms latency, cleanest on chords) or Tight (about 15 ms, faster for leads).
-- 13 presets. Uses about 1-2% of one core.
+- **Freeze** (Deep Freeze, like a freeze pedal): grabs the last fraction of a second of what you play and holds it as a
+  smooth sustained loop. The octave voices sustain it too, and your live playing stays on top. **Freeze Mode**: Latch
+  (tap to freeze, tap to release) or Moment(ary). **Release**: fade time after unfreezing (50 ms to 6 s). **Frz Level**: how much
+  frozen sound is added at the original pitch.
+- 15 presets. Uses about 1-2% of one core.
+Note: effects get no MIDI on the MPC, so there is no sustain-pedal control. Momentary mode depends on how the MPC touch button / Q-Link behaves (not tested on hardware).
 
 Engine: a correlation-aligned jumping delay line, so chords work, not only single notes. Pitch tested to within 1 Hz.
 The octave voices follow the input with a short delay and have some roughness on dense chords. This is normal for a polyphonic octaver.

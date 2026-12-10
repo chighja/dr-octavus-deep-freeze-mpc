@@ -13,7 +13,7 @@ public:
     static mpc::PluginInfo makeInfo()
     {
         mpc::PluginInfo i;
-        i.name = "Dr Octavus"; i.vendor = "BIG1990";
+        i.name = "Dr. Octavus"; i.vendor = "BIG1990";
         i.uniqueId = MPC_FOURCC('B', 'O', 'c', 't');           // == "uid" in plugin.json
         i.version = 1000; i.isInstrument = false; i.numInputs = 2; i.numOutputs = 2; i.tailSamples = 4096;
         return i;

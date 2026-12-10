@@ -29,8 +29,8 @@ def background(page):
         d.ellipse((x - 9, y - 9, x + 9, y + 9), fill=(70, 72, 78, 255), outline=(14, 14, 16, 255), width=2)
         d.line((x - 6, y - 2, x + 6, y + 2), fill=(20, 20, 22, 255), width=2)
     f = font(BOLD, 44)
-    d.text((80, 62), "DR OCTAVUS", font=f, fill=(12, 12, 14, 255), anchor="lm")
-    d.text((79, 61), "DR OCTAVUS", font=f, fill=(255, 168, 56, 255), anchor="lm")
+    d.text((80, 62), "DR. OCTAVUS", font=f, fill=(12, 12, 14, 255), anchor="lm")
+    d.text((79, 61), "DR. OCTAVUS", font=f, fill=(255, 168, 56, 255), anchor="lm")
     tracked(d, (W - 80, 62), "POLYPHONIC OCTAVE GENERATOR", font(MED, 15), CREAM, 0.32, "r")
     d.line((80, 100, W - 80, 100), fill=(255, 168, 56, 200), width=2)
     lg = Image.open(os.path.join(HERE, "big1990_logo.png")).convert("RGBA")
@@ -57,7 +57,7 @@ class Tab(hc.Tab):
 
 
 def tab_main():
-    t = Tab("DR OCTAVUS", "")
+    t = Tab("DR. OCTAVUS", "")
     d = t.d
     t.oknob("Dry", 200, 240, 96, "DRY", "ORIGINAL", "dry")
     d.line((300, 150, 300, 400), fill=(90, 92, 100), width=2)

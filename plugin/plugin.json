@@ -1,0 +1,28 @@
+{
+  "name": "Octavius",
+  "manufacturer": "BIG1990",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "BOct",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "Octavius",
+  "knobs": [
+    {"parameter": 1, "label": "-2 Oct"},
+    {"parameter": 2, "label": "-1 Oct"},
+    {"parameter": 3, "label": "+1 Oct"}
+  ],
+  "shiftKnobs": [
+    {"parameter": 4, "label": "+2 Oct"},
+    {"parameter": 5, "label": "Filter"},
+    {"parameter": 6, "label": "Attack"}
+  ],
+  "file32": "VST/octavius-arm32.so",
+  "file64": "VST/octavius-arm64.so",
+  "description": "Polyphonic octave generator: two octaves down and two up with filter, attack swell and detune. Made for synths, organs and electric pianos.",
+  "author": "BIG1990",
+  "url": "",
+  "license": "MIT"
+}

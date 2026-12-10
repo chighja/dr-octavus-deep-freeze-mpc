@@ -1,11 +1,11 @@
-// Octavius - BIG1990 polyphonic octave generator for the Akai MPC.
+// DrOctavus - BIG1990 polyphonic octave generator for the Akai MPC.
 // Two octaves down, two octaves up, each with its own level; Filter on the octave signals, Attack swell, Detune, Smooth/Tight modes.
 // SPDX-License-Identifier: MIT
 #include "mpc_plugin.h"
 #include "octave_shifter.h"
 #include <cmath>
 
-class Octavius : public mpc::Plugin
+class DrOctavus : public mpc::Plugin
 {
 public:
     enum Params { kDry, kSub2, kSub1, kUp1, kUp2, kFilter, kAttack, kDetune, kMode, kOut, kNumParams };
@@ -13,13 +13,13 @@ public:
     static mpc::PluginInfo makeInfo()
     {
         mpc::PluginInfo i;
-        i.name = "Octavius"; i.vendor = "BIG1990";
+        i.name = "Dr Octavus"; i.vendor = "BIG1990";
         i.uniqueId = MPC_FOURCC('B', 'O', 'c', 't');           // == "uid" in plugin.json
         i.version = 1000; i.isInstrument = false; i.numInputs = 2; i.numOutputs = 2; i.tailSamples = 4096;
         return i;
     }
 
-    Octavius() : mpc::Plugin(makeInfo())
+    DrOctavus() : mpc::Plugin(makeInfo())
     {
         using namespace mpc;
         addParam(floatParam ("dry",    "Dry",      0.0f, 100.0f, 100.0f, "%", 0));
@@ -32,7 +32,7 @@ public:
         addParam(floatParam ("detune", "Detune",   0.0f, 50.0f, 0.0f, "cents", 0));
         addParam(choiceParam("mode",   "Mode",     {"Smooth", "Tight"}, 0));
         addParam(floatParam ("out",    "Output",   -24.0f, 12.0f, 0.0f, "dB", 1));
-        if (numParams() != kNumParams) mpc::log("Octavius: parameter count mismatch");
+        if (numParams() != kNumParams) mpc::log("DrOctavus: parameter count mismatch");
 
         auto program = [this](const char* name, std::initializer_list<std::pair<int, float>> o)
         {
@@ -134,4 +134,4 @@ private:
     }
 };
 
-MPC_PLUGIN_ENTRY(Octavius)
+MPC_PLUGIN_ENTRY(DrOctavus)

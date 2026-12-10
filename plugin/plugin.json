@@ -1,5 +1,5 @@
 {
-  "name": "Octavius",
+  "name": "Dr Octavus",
   "manufacturer": "BIG1990",
   "version": "1.0.0",
   "format": "vst2",
@@ -8,7 +8,7 @@
   "numInputs": 2,
   "numOutputs": 2,
   "category": "Effect",
-  "shortName": "Octavius",
+  "shortName": "Dr Octavus",
   "knobs": [
     {"parameter": 1, "label": "-2 Oct"},
     {"parameter": 2, "label": "-1 Oct"},
@@ -19,8 +19,8 @@
     {"parameter": 5, "label": "Filter"},
     {"parameter": 6, "label": "Attack"}
   ],
-  "file32": "VST/octavius-arm32.so",
-  "file64": "VST/octavius-arm64.so",
+  "file32": "VST/droctavus-arm32.so",
+  "file64": "VST/droctavus-arm64.so",
   "description": "Polyphonic octave generator: two octaves down and two up with filter, attack swell and detune. Made for synths, organs and electric pianos.",
   "author": "BIG1990",
   "url": "",

@@ -1,4 +1,4 @@
-# Octavius
+# Dr Octavus
 
 Polyphonic octave generator for the Akai MPC (Live III, MPC Key). Two octaves down, two up, each with its own level,
 with Filter, Attack swell and Detune. Built for synth leads, organs and electric pianos.

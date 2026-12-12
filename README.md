@@ -13,7 +13,7 @@ with Filter, Attack swell and Detune. Built for synth leads, organs and electric
   (tap to freeze, tap to release) or Moment(ary). **Release**: fade time after unfreezing (50 ms to 6 s). **Frz Level**: how much
   frozen sound is added at the original pitch.
 - 15 presets. Uses about 1-2% of one core.
-Note: effects get no MIDI on the MPC, so the plugin has no sustain-pedal input. Instead, map a button on your controller to the Freeze parameter in the MPC's MIDI mapping (it lists all parameters). Tested on an MPC: a mapped physical button works in both Latch and Momentary modes (Momentary freezes only while the button is held).
+Note: effects get no MIDI on the MPC, so the plugin has no sustain-pedal input. Map a button on your controller to the Freeze parameter in the MPC's MIDI mapping (it lists all parameters); a mapped physical button was confirmed to work, and holding it freezes only while held. The on-screen Freeze Mode (Latch/Moment) switch in 1.1.0 does not change the sound; how the button behaves comes from the MPC's mapping.
 
 Engine: a correlation-aligned jumping delay line, so chords work, not only single notes. Pitch tested to within 1 Hz.
 The octave voices follow the input with a short delay and have some roughness on dense chords. This is normal for a polyphonic octaver.

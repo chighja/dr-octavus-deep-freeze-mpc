@@ -24,8 +24,12 @@ pkgbuild --root "$STAGE/au"   --install-location /Library/Audio/Plug-Ins/Compone
 pkgbuild --root "$STAGE/vst3" --install-location /Library/Audio/Plug-Ins/VST3       --identifier com.big1990.droctavusdeepfreeze.vst3 --version "$VER" "$STAGE/vst3.pkg"
 sed "s/@VERSION@/$VER/g" "$HERE/distribution.xml" > "$STAGE/distribution.xml"
 PKG="$OUT/Dr-Octavus-Deep-Freeze-$VER.pkg"
-if [ -n "${PKG_SIGN_ID:-}" ]; then SIGN=(--sign "$PKG_SIGN_ID"); else SIGN=(); fi
-productbuild --distribution "$STAGE/distribution.xml" --resources "$HERE/resources" --package-path "$STAGE" "${SIGN[@]}" "$PKG"
+SIGNARGS=""; [ -n "${PKG_SIGN_ID:-}" ] && SIGNARGS="--sign"
+if [ -n "$SIGNARGS" ]; then
+  productbuild --distribution "$STAGE/distribution.xml" --resources "$HERE/resources" --package-path "$STAGE" --sign "$PKG_SIGN_ID" "$PKG"
+else
+  productbuild --distribution "$STAGE/distribution.xml" --resources "$HERE/resources" --package-path "$STAGE" "$PKG"
+fi
 if [ -n "${NOTARY_PROFILE:-}" ] || [ -n "${APPLE_ID:-}" ]; then
   if [ -n "${NOTARY_PROFILE:-}" ]; then xcrun notarytool submit "$PKG" --keychain-profile "$NOTARY_PROFILE" --wait
   else xcrun notarytool submit "$PKG" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --wait; fi

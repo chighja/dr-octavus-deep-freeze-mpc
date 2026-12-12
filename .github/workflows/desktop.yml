@@ -1,0 +1,34 @@
+name: Desktop build (macOS AU + VST3 installer)
+on:
+  workflow_dispatch:
+  push:
+    tags: ['desktop-v*']
+jobs:
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure (universal arm64 + x86_64)
+        run: cmake -S desktop -B build -DCMAKE_BUILD_TYPE=Release -DCOPY_AFTER_BUILD=OFF
+      - name: Build
+        run: cmake --build build --config Release -j 4
+      - name: Install AU locally and validate with auval
+        continue-on-error: true
+        run: |
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R "$(find build -name 'Dr Octavus Deep Freeze.component' | head -1)" ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar 2>/dev/null || true
+          sleep 3
+          auval -v aufx BOct Bg19 2>&1 | tee auval.txt | tail -40
+      - name: Build installer
+        env:
+          APP_SIGN_ID: ${{ secrets.APP_SIGN_ID }}
+          PKG_SIGN_ID: ${{ secrets.PKG_SIGN_ID }}
+        run: desktop/installer/build_pkg.sh build 1.1.0 out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Dr-Octavus-Deep-Freeze-macOS
+          path: |
+            out/*.pkg
+            out/*.dmg
+            auval.txt
